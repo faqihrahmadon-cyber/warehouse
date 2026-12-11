@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warehouse – Sistem Informasi Pengelolaan Gudang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Warehouse</h1><p>Sistem Informasi Pengelolaan Gudang</p></header>
+<main>
+<div class="stats">
+<div class="stat"><b id="sJenis">0</b><span>Jenis barang</span></div>
+<div class="stat"><b id="sStok">0</b><span>Total unit di gudang</span></div>
+<div class="stat"><b id="sRak">0</b><span>Rak terpakai</span></div>
+<div class="stat"><b id="sLow">0</b><span>Stok menipis (≤ 5)</span></div>
+</div>
+<nav role="tablist">
+<button data-tab="stok" aria-selected="true">Stok Barang</button>
+<button data-tab="masuk">Barang Masuk</button>
+<button data-tab="keluar">Barang Keluar</button>
+<button data-tab="lokasi">Lokasi Penyimpanan</button>
+<button data-tab="riwayat">Riwayat</button>
+</nav>
+
+<section id="stok">
+<h2>Data barang & stok</h2>
+<form id="fBarang">
+<label>Kode<input name="kode" required placeholder="BRG-006"></label>
+<label>Nama barang<input name="nama" required></label>
+<label>Satuan<input name="satuan" required placeholder="pcs, dus, kg"></label>
+<label>Lokasi rak<input name="rak" required placeholder="A-01"></label>
+<button class="btn">Tambah barang</button>
+</form>
+<p class="msg" id="mBarang"></p>
+<label style="margin-bottom:10px">Cari barang<input id="cari" placeholder="Ketik kode atau nama…"></label>
+<div class="wrap"><table><thead><tr><th>Kode</th><th>Nama</th><th>Stok</th><th>Satuan</th><th>Lokasi</th><th></th></tr></thead><tbody id="tStok"></tbody></table></div>
+</section>
+
+<section id="masuk" hidden>
+<h2>Catat barang masuk</h2>
+<form id="fMasuk">
+<label>Barang<select name="kode" class="selBarang" required></select></label>
+<label>Jumlah<input name="jumlah" type="number" min="1" required></label>
+<label>Tanggal<input name="tgl" type="date" required></label>
+<label>Pemasok<input name="pihak" required></label>
+<button class="btn">Simpan barang masuk</button>
+</form>
+<p class="msg" id="mMasuk"></p>
+</section>
+
+<section id="keluar" hidden>
+<h2>Catat barang keluar</h2>
+<form id="fKeluar">
+<label>Barang<select name="kode" class="selBarang" required></select></label>
+<label>Jumlah<input name="jumlah" type="number" min="1" required></label>
+<label>Tanggal<input name="tgl" type="date" required></label>
+<label>Tujuan / penerima<input name="pihak" required></label>
+<button class="btn">Simpan barang keluar</button>
+</form>
+<p class="msg" id="mKeluar"></p>
+</section>
+
+<section id="lokasi" hidden>
+<h2>Isi tiap rak</h2>
+<div class="racks" id="racks"></div>
+</section>
+
+<section id="riwayat" hidden>
+<h2>Riwayat transaksi</h2>
+<div class="wrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Barang</th><th>Jumlah</th><th>Pemasok / tujuan</th></tr></thead><tbody id="tRiwayat"></tbody></table></div>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
